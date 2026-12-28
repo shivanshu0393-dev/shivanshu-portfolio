@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivanshu Singh streaming portfolio</title>
+<meta name="claude:search" content="Portfolio of Shivanshu Singh laid out like a streaming service home screen. A large featured film sits at the top, and below it are sideways-scrolling rows of AI brand films and design campaigns; choosing a title opens a detail panel with a link to watch or view it. Dark screen with poster cards, numbered top picks and an orange accent. Also a showreel browser or film catalogue page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a streaming home screen. One billboard, then shelves of posters
+   that scroll sideways; a title opens a detail panel. Single dark theme by choice. */
+:root{
+  color-scheme:dark;
+  --ink:#0b0d12;        /* screen black, biased blue */
+  --panel:#161a23;      /* cards and the detail panel */
+  --line:#2b303c;       /* edges */
+  --tungsten:#f1e9dc;   /* warm white text */
+  --dim:#9a968f;        /* secondary text */
+  --pencil:#ff5a2b;     /* the one accent */
+  --display:"Big Shoulders Display","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tungsten);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pencil);outline-offset:3px}
+.tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.dim{color:var(--dim)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:14px var(--gutter);background:linear-gradient(var(--ink) 30%,transparent);flex-wrap:wrap}
+.mark{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:var(--pencil);text-decoration:none}
+.bar nav{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--dim)}
+.bar nav a:hover{color:var(--tungsten)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px}
+.who i{width:30px;height:30px;border-radius:4px;background:var(--pencil);color:var(--ink);display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:900;font-size:18px}
+
+/* billboard */
+.bill{position:relative;margin-top:-62px;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden}
+.bill img{position:absolute;inset:0 -22% 0 auto;width:100%;height:100%;object-fit:cover;transform:scale(1.32);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.42) translate(-1.5%,1%)}}
+.bill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,18,.96) 0%,rgba(11,13,18,.86) 36%,rgba(11,13,18,.25) 66%,transparent 82%),linear-gradient(0deg,var(--ink) 2%,transparent 38%)}
+.bill .in{position:relative;z-index:2;padding:120px var(--gutter) clamp(36px,6vw,72px);max-width:760px}
+.bill h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,132px);line-height:.86;margin:10px 0 16px;text-wrap:balance}
+.bill p{font-size:clamp(16px,1.4vw,19px);max-width:46ch;margin:0 0 22px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:4px;padding:11px 20px;font-weight:600;text-decoration:none;background:var(--tungsten);color:var(--ink);transition:background .15s}
+.btn:hover{background:#fff}
+.btn.ghost{background:rgba(241,233,220,.18);color:var(--tungsten);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(241,233,220,.3)}
+.btn.hot{background:var(--pencil);color:var(--ink)}
+.btn.hot:hover{background:#ff7347}
+
+/* shelves */
+.shelf{padding:clamp(18px,2.6vw,34px) 0 0;position:relative}
+.shelf h2{font-size:clamp(18px,1.7vw,23px);font-weight:600;margin:0 var(--gutter) 10px;display:flex;align-items:baseline;gap:12px}
+.shelf h2 small{font-size:12px;font-weight:500;color:var(--dim)}
+.rowwrap{position:relative}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:8px var(--gutter) 18px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;min-width:0;scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;position:relative;display:flex;align-items:flex-end}
+.card .ph{position:relative;overflow:hidden;border-radius:6px;background:var(--panel);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;display:block;
+  background-image:radial-gradient(120% 70% at 30% 0%,#7a3a1e88,transparent 60%),radial-gradient(90% 60% at 80% 100%,#23406e88,transparent 65%)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph img[src$="nse.jpg"],.sheet .pic img[src$="nse.jpg"]{transform:scale(1.36)}
+.card:hover .ph,.card:focus-visible .ph{transform:scale(1.06);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:34px 10px 9px;background:linear-gradient(0deg,rgba(11,13,18,.92),transparent);opacity:0;transition:opacity .2s;display:block}
+.card:hover .cap,.card:focus-visible .cap{opacity:1}
+.card .cap b{display:block;font-size:13px;line-height:1.2}
+.card .cap span{font-size:11px;color:var(--dim)}
+.tall .ph{width:clamp(150px,15vw,214px);aspect-ratio:9/16}
+.wide .ph{width:clamp(230px,24vw,340px);aspect-ratio:404/316}
+.rank .ph{width:clamp(170px,18vw,250px);aspect-ratio:9/16}
+.rank .no{font-family:var(--display);font-weight:900;font-size:clamp(150px,19vw,270px);line-height:.72;color:var(--ink);-webkit-text-stroke:2px var(--dim);margin-right:-.12em;user-select:none}
+.nav{position:absolute;top:8px;bottom:18px;width:var(--gutter);min-width:34px;border:0;background:rgba(11,13,18,.7);font-size:26px;z-index:5;opacity:0;transition:opacity .2s}
+.rowwrap:hover .nav,.nav:focus-visible{opacity:1}
+.nav.l{left:0}.nav.r{right:0}
+
+/* detail panel */
+.veil{position:fixed;inset:0;z-index:60;background:rgba(5,6,9,.78);display:none;overflow-y:auto;padding:clamp(12px,4vw,48px) 16px}
+.veil.on{display:block}
+.sheet{max-width:880px;margin:0 auto;background:var(--panel);border-radius:10px;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.sheet .pic{background:#000;min-height:260px}
+.sheet .pic img{width:100%;height:100%;object-fit:cover}
+.sheet .txt{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sheet h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.4vw,58px);line-height:.92;margin:0;text-wrap:balance}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:4px 0 10px;font-size:14px}
+.sheet dt{color:var(--dim)}
+.sheet dd{margin:0}
+.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);font-size:18px;z-index:2}
+
+footer{padding:clamp(40px,6vw,80px) var(--gutter) 30px;display:flex;gap:10px 28px;flex-wrap:wrap;align-items:baseline;color:var(--dim);font-size:13px}
+footer a{color:var(--tungsten)}
+footer a[href^="mailto"],footer a[href^="tel"]{font-size:16px;font-weight:600}
+footer b{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--tungsten);margin-right:auto}
+
+@media (max-width:640px){
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .sheet .pic{max-height:46vh}
+  .who span{display:none}
+  .card .cap{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Shivanshu</a>
+  <nav aria-label="Shelves">
+    <a href="#picks">Top picks</a>
+    <a href="#films">Films</a>
+    <a href="#design">Design</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="who"><span class="dim">Shivanshu Singh</span><i aria-hidden="true">S</i></div>
+</header>
+
+<main id="top">
+  <section class="bill">
+    <img src="img/nse.jpg" alt="India seen from orbit at night, its cities glowing gold, with the words Happy Diwali">
+    <div class="in">
+      <span class="tag" style="color:var(--pencil)">Featured film · NSE India</span>
+      <h1>Happy Diwali 2026</h1>
+      <p>A festival greeting told from orbit: the whole country lit like one long row of lamps. An AI-generated film for the National Stock Exchange of India.</p>
+      <div class="acts">
+        <a class="btn" href="https://www.youtube.com/watch?v=10kYARELCSo" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+        <button class="btn ghost" type="button" data-open="nse">ⓘ More info</button>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="shelves"></div>
+</main>
+
+<footer id="contact">
+  <b>Shivanshu Singh</b>
+  <span>AI film director and designer</span>
+  <a href="mailto:shivanshu046@gmail.com">shivanshu046@gmail.com</a>
+  <a href="tel:+918369310309">+91 83693 10309</a>
+  <a href="https://www.behance.net/shivanshu0" target="_blank" rel="noopener">Behance ↗</a>
+  <a href="https://vimeo.com/user248617222" target="_blank" rel="noopener">Vimeo ↗</a>
+</footer>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <button class="x" type="button" id="close" aria-label="Close details">✕</button>
+    <div class="pic" id="dPic"></div>
+    <div class="txt">
+      <span class="tag" id="dTag" style="color:var(--pencil)"></span>
+      <h3 id="dTitle"></h3>
+      <dl id="dMeta"></dl>
+      <a class="btn hot" id="dGo" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</div>
+
+<script>
+const IG = "https://www.instagram.com/", BE = "https://www.behance.net/gallery/";
+// id: [image, title, brand, kind, date, format, link, where]
+const T = {
+  nse:   ["nse","Happy Diwali 2026","NSE India","AI film","2026","16:9 widescreen","https://www.youtube.com/watch?v=10kYARELCSo","YouTube"],
+  nissin:["nissin","Cravings can show up anywhere","Nissin Cup Noodles","AI film","2026","9:16 vertical · 00:23","https://vimeo.com/1238670201","Vimeo"],
+  milano:["milano","Indulge in a world of berries","Parle Hide & Seek Milano","AI film","2026","9:16 vertical · 00:13","https://vimeo.com/1257936540","Vimeo"],
+  f04:["f04","Some lessons don't come from textbooks","NSE India","AI film · Father's Day","Jun 2026","Vertical",IG+"reel/DZ1DA-sN24I/","Instagram"],
+  f05:["f05","One ring, many transformations","NSE India","AI film","Jan 2026","Vertical",IG+"reel/DTKPJotif9t/","Instagram"],
+  f06:["f06","Pulled into the Milano universe","Parle Hide & Seek Milano","AI film","Dec 2026","Vertical",IG+"p/DhPGnCcgn5a/","Instagram"],
+  f07:["f07","The answer is always C","Parle Hide & Seek Milano","AI film","Dec 2026","Vertical",IG+"p/DgrPkTAgBi2/","Instagram"],
+  f08:["f08","Edge 70 Neo","Motorola India","AI film","Nov 2026","Vertical",IG+"p/DgHUMUwAcAe/","Instagram"],
+  f09:["f09","Edge 70 Max: sloths can take their time","Motorola India","AI film","Jul 2026","Vertical",IG+"p/Da7Jm-nlG7m/","Instagram"],
+  f10:["","Don't let repair bills stall your journey","SBI General Insurance","AI film","Aug 2026","Vertical",IG+"p/DcQDxpYgSHl/","Instagram"],
+  f11:["f11","Some storms give you a warning","SBI General Insurance","AI film","Jul 2026","Vertical",IG+"p/DaP5zeGOfBA/","Instagram"],
+  f12:["f12","Brand film","SBI General Insurance","AI film","Feb 2026","Vertical",IG+"p/DUxfNqSAvSo/","Instagram"],
+  f13:["f13","Cherry Blossom Festival, Shillong","Cup Noodles India","AI film","Nov 2026","Vertical",IG+"p/Df7YKpiPjNb/","Instagram"],
+  f14:["f14","Some lights are meant to be admired","MRF Tyres","AI film · Diwali","Nov 2026","Vertical",IG+"p/DfZlZQYstEh/","Instagram"],
+  f15:["f15","Mumbai tab poori hoti hai","Adani Navbharat Developers","AI film · Republic Day","Jan 2026","Vertical",IG+"p/DT9P5I4kuvY/","Instagram"],
+  b01:["b01","Investor Things","NSE","AI campaign concept","2026","Campaign",BE+"244540257/Invester-Things","Behance"],
+  b02:["b02","SBI General Alpha","SBI General","Product launch","2026","Campaign",BE+"236473111/SBI-General-Alpha-%28Product-Launch%29","Behance"],
+  b03:["b03","Thandai: where flavor meets tradition","Thandai","Packaging","2025","Design",BE+"222040027/Thandai-Where-Flavor-Meets-Tradition","Behance"],
+  b04:["b04","Fevicol launch in Dubai","Fevicol","AI concept","2024","Campaign",BE+"190868239/Fevicol-Launch-in-Dubai-%28AI-Concept%29","Behance"],
+  b05:["b05","Jaywan UAE credit card","Jaywan","Card design","2024","Design",BE+"211807287/Jaywan-UAE-Credit-Card","Behance"],
+  b06:["b06","Bigbasket Fresho Meats","Bigbasket","Brand guidelines","2023","Design",BE+"163591935/Brand-Guidelines-For-Bigbasket-Fresho-Meats","Behance"],
+  b07:["b07","Dove A+","Dove","A+ content","2024","Design",BE+"166535499/Dove-A","Behance"],
+  b08:["b08","bbnow by bigbasket","Bigbasket","Social media","2022","Design",BE+"155815013/bbnow-bigbasket","Behance"],
+  b09:["b09","McDowell's No.1 Yaari","McDowell's","IPL campaign","2022","Campaign",BE+"157430097/McDowells-No1-Yaari-IPL-Campaign","Behance"],
+  b10:["b10","Kwality Wall's","Kwality Wall's","Social media","2023","Design",BE+"167982775/Kwality-walls-Social-Media-post","Behance"],
+  b11:["b11","Gillette","Gillette","Key visual","2021","Design",BE+"133118315/KV-for-Gillette","Behance"],
+  b12:["b12","Galaxy","Galaxy","Rich media campaign","2022","Campaign",BE+"134690559/Galaxy-Rich-Media-Campaign","Behance"]
+};
+const SHELVES = [
+  ["picks","Top picks","Three films to start with","rank",["nse","f05","f13"]],
+  ["films","Festivals and occasions","AI films","tall",["nse","f14","f04","f15","f13","f05"]],
+  ["","Brand and product films","AI films","tall",["nissin","milano","f06","f07","f08","f09","f11","f10","f12"]],
+  ["","AI concepts","Campaign ideas","wide",["b01","b04"]],
+  ["design","Design and campaigns","2021 to 2026","wide",["b02","b03","b05","b07","b10","b06","b09","b08","b12","b11"]]
+];
+const esc = t=>t.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+const host = document.getElementById("shelves");
+SHELVES.forEach(([id,name,sub,shape,ids])=>{
+  const s = document.createElement("section");
+  s.className = "shelf"; if(id) s.id = id;
+  s.innerHTML = `<h2>${name} <small>${sub}</small></h2><div class="rowwrap">
+    <button class="nav l" type="button" aria-label="Scroll ${name} back">‹</button>
+    <div class="row" tabindex="0" aria-label="${name}">${ids.map((k,i)=>{
+      const [img,title,brand,kind] = T[k];
+      return `<button class="card ${shape}" type="button" data-open="${k}">${shape==="rank"?`<span class="no" aria-hidden="true">${i+1}</span>`:""}
+        <span class="ph">${img?`<img src="img/${img}.jpg" alt="${esc(brand)}: ${esc(title)}" loading="lazy">`:""}
+        <span class="cap"><b>${esc(title)}</b><span>${esc(brand)} · ${kind}</span></span></span></button>`;}).join("")}</div>
+    <button class="nav r" type="button" aria-label="Scroll ${name} forward">›</button></div>`;
+  const row = s.querySelector(".row"), step = d=>row.scrollBy({left:d*row.clientWidth*.8,behavior:"smooth"});
+  s.querySelector(".l").onclick = ()=>step(-1);
+  s.querySelector(".r").onclick = ()=>step(1);
+  row.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){step(.5);e.preventDefault()}if(e.key==="ArrowLeft"){step(-.5);e.preventDefault()}});
+  host.appendChild(s);
+});
+
+// detail panel
+const veil = document.getElementById("veil"); let last = null;
+function open(k){
+  const [img,title,brand,kind,date,format,link,where] = T[k];
+  document.getElementById("dPic").innerHTML = img?`<img src="img/${img}.jpg" alt="${esc(brand)}: ${esc(title)}">`:"";
+  document.getElementById("dTag").textContent = kind;
+  document.getElementById("dTitle").textContent = title;
+  document.getElementById("dMeta").innerHTML = `<dt>Brand</dt><dd>${esc(brand)}</dd><dt>Date</dt><dd>${date}</dd><dt>Format</dt><dd>${format}</dd>`;
+  const go = document.getElementById("dGo");
+  go.href = link; go.textContent = (where==="Behance"?"View on ":"▶ Watch on ")+where+" ↗";
+  last = document.activeElement; veil.classList.add("on"); document.getElementById("close").focus();
+}
+function shut(){veil.classList.remove("on"); if(last) last.focus()}
+document.addEventListener("click",e=>{
+  const b = e.target.closest("[data-open]"); if(b) return open(b.dataset.open);
+  if(e.target===veil || e.target.closest("#close")) shut();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape") shut()});
+</script>
+</body>
+</html>
